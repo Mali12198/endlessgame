@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endless Depths</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="top-bar">
+            <span id="floor-display">Etage 1</span>
+            <span id="theme-display">Steinhöhlen</span>
+            <span id="turn-display">Zug: 0</span>
+        </div>
+        <div id="main-area">
+            <canvas id="game-canvas"></canvas>
+            <div id="side-panel">
+                <div id="player-stats">
+                    <h3>Held</h3>
+                    <div class="stat-row">
+                        <span class="stat-label">HP</span>
+                        <div class="bar-container">
+                            <div id="hp-bar" class="bar hp"></div>
+                            <span id="hp-text" class="bar-text">20/20</span>
+                        </div>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">XP</span>
+                        <div class="bar-container">
+                            <div id="xp-bar" class="bar xp"></div>
+                            <span id="xp-text" class="bar-text">0/10</span>
+                        </div>
+                    </div>
+                    <div id="stats-grid">
+                        <div class="stat-item"><span class="stat-icon">⚔</span> ATK: <span id="atk-val">5</span></div>
+                        <div class="stat-item"><span class="stat-icon">🛡</span> DEF: <span id="def-val">2</span></div>
+                        <div class="stat-item"><span class="stat-icon">★</span> LVL: <span id="lvl-val">1</span></div>
+                        <div class="stat-item"><span class="stat-icon">●</span> Gold: <span id="gold-val">0</span></div>
+                    </div>
+                </div>
+                <div id="equipment-panel">
+                    <h3>Ausrüstung</h3>
+                    <div id="equip-weapon" class="equip-slot">Waffe: -</div>
+                    <div id="equip-armor" class="equip-slot">Rüstung: -</div>
+                    <div id="equip-ring" class="equip-slot">Ring: -</div>
+                    <div id="equip-amulet" class="equip-slot">Amulett: -</div>
+                </div>
+                <div id="inventory-panel">
+                    <h3>Inventar <span class="key-hint">[I]</span></h3>
+                    <div id="inventory-list"></div>
+                </div>
+                <div id="minimap-container">
+                    <h3>Karte <span class="key-hint">[Tab]</span></h3>
+                    <canvas id="minimap-canvas" width="160" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+        <div id="message-log">
+            <div id="messages"></div>
+        </div>
+        <div id="controls-hint">
+            ←↑↓→ Bewegen &amp; Angreifen | Leertaste Warten | E Aufheben | I Inventar | 1-5 Item benutzen
+        </div>
+    </div>
+
+    <!-- Level Up Overlay -->
+    <div id="levelup-overlay" class="overlay hidden">
+        <div class="overlay-content">
+            <h2>Level Up!</h2>
+            <p>Wähle eine Verbesserung:</p>
+            <div id="levelup-choices"></div>
+        </div>
+    </div>
+
+    <!-- Death Overlay -->
+    <div id="death-overlay" class="overlay hidden">
+        <div class="overlay-content">
+            <h2>Gefallen in den Tiefen</h2>
+            <div id="death-stats"></div>
+            <p>Drücke <strong>Enter</strong> für einen neuen Versuch</p>
+        </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="start-overlay" class="overlay">
+        <div class="overlay-content start-screen">
+            <h1>⚔ Endless Depths ⚔</h1>
+            <p class="subtitle">Ein endloser Abstieg in die Tiefe</p>
+            <div class="start-info">
+                <p>Erkunde prozedural generierte Dungeons.<br>
+                Besiege Monster, finde Schätze, werde stärker.</p>
+                <div class="controls-info">
+                    <div><strong>←↑↓→</strong> Bewegen &amp; Angreifen</div>
+                    <div><strong>Leertaste</strong> Warten (heilt 1 HP)</div>
+                    <div><strong>E</strong> Aufheben / Interagieren</div>
+                    <div><strong>I</strong> Inventar öffnen</div>
+                    <div><strong>1-5</strong> Item benutzen</div>
+                    <div><strong>Tab</strong> Karte ein/aus</div>
+                </div>
+            </div>
+            <p class="blink">Drücke Enter zum Starten</p>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
